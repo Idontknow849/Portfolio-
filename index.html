@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harshvardhan Sangam - Portfolio</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+body { margin:0; font-family:"Poppins",sans-serif; background:#0a0f1f; color:#d4e0f5; }
+a { color:#00b7ff; text-decoration:none; }
+nav { background: rgba(10,15,31,0.95); display:flex; justify-content:space-between; align-items:center; padding:1rem 2rem; position:sticky; top:0; z-index:100; border-bottom:1px solid #12223a; }
+nav h1 { font-size:1.3rem; }
+nav ul { display:flex; list-style:none; gap:1.5rem; }
+nav ul li { cursor:pointer; transition:0.3s; }
+nav ul li:hover { color:#00e0ff; }
+
+.hero { text-align:center; padding:5rem 2rem; background:linear-gradient(145deg,#0b132b,#1c2541);}
+.hero img { width:130px; height:130px; border-radius:50%; border:3px solid #00b7ff; margin-bottom:1rem;}
+.hero h2 { font-size:2rem; margin-bottom:0.5rem;}
+.hero p { max-width:600px; margin:0 auto 1rem;}
+button { background:#00b7ff; color:white; border:none; padding:10px 20px; border-radius:8px; cursor:pointer; transition:0.3s;}
+button:hover { background:#00e0ff; }
+
+.sections { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:1.5rem; padding:3rem 2rem;}
+.section-card { background:#121a2f; border-radius:12px; padding:2rem; text-align:center; cursor:pointer; transition:0.3s;}
+.section-card:hover { transform:translateY(-5px); background:#18233b; }
+.section-card h3 { color:#00e0ff; }
+
+.full-page-overlay { position:fixed; top:0; left:0; width:100%; height:100%; background:#0a0f1f; display:none; flex-direction:column; z-index:200; overflow-y:auto; animation:fadeIn 0.4s ease-in-out; }
+.full-page-overlay.active { display:flex; }
+.full-page-overlay .content { max-width:900px; margin:2rem auto; text-align:left; padding:0 1rem 3rem; }
+.full-page-overlay h2 { font-size:2rem; color:#00e0ff; margin-bottom:1rem; }
+.full-page-overlay p, .full-page-overlay ul { color:#b9c8e2; margin-bottom:1rem; }
+.full-page-overlay ul { list-style:none; padding-left:0; }
+.full-page-overlay ul li { margin:6px 0; }
+
+.return-btn { display:block; margin:2rem auto; }
+.social-links { display:flex; justify-content:center; gap:1rem; margin-bottom:2rem; flex-wrap:wrap;}
+.social-links a { font-size:1.5rem; color:#00b7ff; transition:0.3s;}
+.social-links a:hover { color:#00e0ff; }
+
+.gallery img, .certificates img { width:150px; margin:10px; border-radius:10px; border:2px solid #00b7ff; }
+
+@keyframes fadeIn { from {opacity:0; transform:scale(0.98);} to {opacity:1; transform:scale(1);} }
+
+@media (max-width:768px) {
+  .hero h2 { font-size:1.5rem; }
+  .hero p { font-size:0.9rem; }
+  .sections { grid-template-columns:1fr; padding:2rem; }
+  .section-card { padding:1.5rem; }
+  .full-page-overlay .content { padding:1rem; margin:1rem auto; }
+  .full-page-overlay h2 { font-size:1.5rem; text-align:center; }
+  .full-page-overlay p, .full-page-overlay ul { font-size:0.9rem; text-align:center; }
+  .social-links a { font-size:1.3rem; }
+  .gallery img, .certificates img { width:120px; }
+}
+
+@media (max-width:480px) {
+  nav { flex-direction: column; gap:0.5rem; padding:1rem; }
+  .hero { padding:3rem 1rem; }
+  .hero img { width:100px; height:100px; }
+  button { padding:8px 16px; font-size:0.9rem; }
+  .return-btn { padding:8px 16px; font-size:0.9rem; }
+  .gallery img, .certificates img { width:100px; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <h1>Harshvardhan Sangam</h1>
+  <ul>
+    <li onclick="scrollToSection('main-sections')">Main Menu</li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <img src="https://via.placeholder.com/130" alt="Profile">
+  <h2>Welcome to My Portfolio</h2>
+  <p>I’m <b>Harshvardhan Sangam</b>, a BCA student passionate about technology, business, and innovation.</p>
+  <button onclick="scrollToSection('main-sections')">Explore</button>
+</section>
+
+<section id="main-sections" class="sections">
+  <div class="section-card" onclick="openSection('summary')"><h3>Summary</h3></div>
+  <div class="section-card" onclick="openSection('education')"><h3>Education</h3></div>
+  <div class="section-card" onclick="openSection('experience')"><h3>Experience</h3></div>
+  <div class="section-card" onclick="openSection('skills')"><h3>Skills</h3></div>
+  <div class="section-card" onclick="openSection('projects')"><h3>Projects</h3></div>
+  <div class="section-card" onclick="openSection('upcoming')"><h3>Upcoming Projects</h3></div>
+  <div class="section-card" onclick="openSection('startup')"><h3>Startup</h3></div>
+  <div class="section-card" onclick="openSection('gallery')"><h3>Gallery</h3></div>
+  <div class="section-card" onclick="openSection('certificates')"><h3>Certificates</h3></div>
+</section>
+
+<!-- ===== FULL PAGE SECTIONS ===== -->
+<div id="summary" class="full-page-overlay"><div class="content" contenteditable="true">
+<h2>Profile Summary</h2>
+<p>Motivated and tech-driven BCA student aiming to contribute to organizational growth while developing new skills in business, marketing, and technology.</p>
+<button class="return-btn" onclick="closeSection()">Return to Main Menu</button>
+<div class="social-links">
+<a href="#"><i class="fab fa-linkedin"></i></a>
+<a href="#"><i class="fab fa-github"></i></a>
+<a href="#"><i class="fab fa-twitter"></i></a>
+</div></div></div>
+
+<div id="education" class="full-page-overlay"><div class="content" contenteditable="true">
+<h2>Education</h2>
+<ul>
+<li>BCA – BRABU University (2024–2027)</li>
+<li>12th (Science) – BSEB Board, 2024</li>
+<li>10th – CBSE Board, 2022</li>
+<li>ADCA – PDTCE Pvt. Ltd, 2024</li>
+</ul>
+<button class="return-btn" onclick="closeSection()">Return to Main Menu</button>
+<div class="social-links"><a href="#"><i class="fab fa-linkedin"></i></a><a href="#"><i class="fab fa-github"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div></div></div>
+
+<div id="experience" class="full-page-overlay"><div class="content" contenteditable="true">
+<h2>Experience</h2>
+<p>Fresher – Currently developing practical skills through academic projects and independent learning.</p>
+<button class="return-btn" onclick="closeSection()">Return to Main Menu</button>
+<div class="social-links"><a href="#"><i class="fab fa-linkedin"></i></a><a href="#"><i class="fab fa-github"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div></div></div>
+
+<div id="skills" class="full-page-overlay"><div class="content" contenteditable="true">
+<h2>Skills</h2>
+<ul>
+<li>MS Office Suite</li>
+<li>Spreadsheets & Presentations</li>
+<li>Artificial Intelligence (Basics)</li>
+<li>Marketing & Sales Management</li>
+<li>Technology Research & Adaptation</li>
+</ul>
+<button class="return-btn" onclick="closeSection()">Return to Main Menu</button>
+<div class="social-links"><a href="#"><i class="fab fa-linkedin"></i></a><a href="#"><i class="fab fa-github"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div></div></div>
+
+<div id="projects" class="full-page-overlay"><div class="content" contenteditable="true">
+<h2>Projects</h2>
+<p>• Personal Resume Website (HTML, CSS, JS)<br>• AI Tools Research Blog<br>• Student Community Platform – “College to CEO”</p>
+<button class="return-btn" onclick="closeSection()">Return to Main Menu</button>
+<div class="social-links"><a href="#"><i class="fab fa-linkedin"></i></a><a href="#"><i class="fab fa-github"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div></div></div>
+
+<div id="upcoming" class="full-page-overlay"><div class="content" contenteditable="true">
+<h2>Upcoming Projects</h2>
+<p>Working on launching new educational tech-based tools and community-driven projects to help students learn and grow faster.</p>
+<button class="return-btn" onclick="closeSection()">Return to Main Menu</button>
+<div class="social-links"><a href="#"><i class="fab fa-linkedin"></i></a><a href="#"><i class="fab fa-github"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div></div></div>
+
+<div id="startup" class="full-page-overlay"><div class="content" contenteditable="true">
+<h2>Startup</h2>
+<p>Founder of an early-stage student tech community “College to CEO” focusing on mentoring, projects, and startup learning paths for students.</p>
+<button class="return-btn" onclick="closeSection()">Return to Main Menu</button>
+<div class="social-links"><a href="#"><i class="fab fa-linkedin"></i></a><a href="#"><i class="fab fa-github"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div></div></div>
+
+<div id="gallery" class="full-page-overlay"><div class="content" contenteditable="true">
+<h2>Gallery</h2>
+<img src="https://via.placeholder.com/150" alt="Gallery 1">
+<img src="https://via.placeholder.com/150" alt="Gallery 2">
+<button class="return-btn" onclick="closeSection()">Return to Main Menu</button>
+<div class="social-links"><a href="#"><i class="fab fa-linkedin"></i></a><a href="#"><i class="fab fa-github"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div></div></div>
+
+<div id="certificates" class="full-page-overlay"><div class="content" contenteditable="true">
+<h2>Certificates</h2>
+<img src="https://via.placeholder.com/150" alt="Certificate 1">
+<img src="https://via.placeholder.com/150" alt="Certificate 2">
+<button class="return-btn" onclick="closeSection()">Return to Main Menu</button>
+<div class="social-links"><a href="#"><i class="fab fa-linkedin"></i></a><a href="#"><i class="fab fa-github"></i></a><a href="#"><i class="fab fa-twitter"></i></a></div></div></div>
+
+<script>
+function openSection(id){
+  document.querySelectorAll('.full-page-overlay').forEach(el=>el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById(id).scrollTop = 0;
+}
+function closeSection(){
+  document.querySelectorAll('.full-page-overlay').forEach(el=>el.classList.remove('active'));
+}
+function scrollToSection(id){
+  document.getElementById(id)?.scrollIntoView({behavior:"smooth"});
+}
+</script>
+  <!-- ===== FOOTER SECTION ===== -->
+<footer>
+  <div class="footer-content">
+    <h3>Connect with Me</h3>
+    <div class="footer-social-links">
+      <a href="https://www.linkedin.com/in/harshvardhansangam/" target="_blank"><i class="fab fa-linkedin"></i></a>
+      <a href="https://github.com/" target="_blank"><i class="fab fa-github"></i></a>
+      <a href="https://twitter.com/" target="_blank"><i class="fab fa-twitter"></i></a>
+      <a href="https://facebook.com/" target="_blank"><i class="fab fa-facebook"></i></a>
+      <a href="https://instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://youtube.com/" target="_blank"><i class="fab fa-youtube"></i></a>
+      <a href="https://wa.me/" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      <a href="https://www.tiktok.com/" target="_blank"><i class="fab fa-tiktok"></i></a>
+      <a href="https://discord.com/" target="_blank"><i class="fab fa-discord"></i></a>
+      <a href="https://pinterest.com/" target="_blank"><i class="fab fa-pinterest"></i></a>
+      <a href="https://telegram.org/" target="_blank"><i class="fab fa-telegram"></i></a>
+      <a href="https://reddit.com/" target="_blank"><i class="fab fa-reddit"></i></a>
+      <a href="https://snapchat.com/" target="_blank"><i class="fab fa-snapchat"></i></a>
+      <a href="https://medium.com/" target="_blank"><i class="fab fa-medium"></i></a>
+      <a href="https://dribbble.com/" target="_blank"><i class="fab fa-dribbble"></i></a>
+      <a href="https://behance.net/" target="_blank"><i class="fab fa-behance"></i></a>
+      <a href="https://twitch.tv/" target="_blank"><i class="fab fa-twitch"></i></a>
+      <a href="https://quora.com/" target="_blank"><i class="fab fa-quora"></i></a>
+      <a href="https://threads.net/" target="_blank"><i class="fab fa-threads"></i></a>
+      <a href="https://spotify.com/" target="_blank"><i class="fab fa-spotify"></i></a>
+    </div>
+    <p>© 2025 <strong>Harshvardhan Sangam</strong> | All Rights Reserved.</p>
+  </div>
+</footer>
+</body>
+</html>
